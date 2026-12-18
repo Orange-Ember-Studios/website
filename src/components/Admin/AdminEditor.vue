@@ -203,28 +203,36 @@ async function handleSaveClick(closeAfterSave = false) {
     const finalImage = (fd?.get('image') as string) || '';
     const postType = (fd?.get('post-type') as string) || d.type;
 
+    const projectFields =
+      postType === 'project'
+        ? (() => {
+            const liveValue = (field: string): string => {
+              const el = form?.querySelector(`[name="project-${field}-${lang}"]`) as
+                | HTMLInputElement
+                | HTMLSelectElement
+                | null;
+              const live = typeof el?.value === 'string' ? el.value.trim() : '';
+              return live || ((fd?.get(`project-${field}-${lang}`) as string) || '');
+            };
+            return {
+              category: liveValue('category') || projectMeta.value.category,
+              status: liveValue('status') || projectMeta.value.status,
+              link: liveValue('link') || projectMeta.value.link,
+            };
+          })()
+        : null;
+
     const translationPayload = LANGS.map((l) => {
       const existing = d.translations.find((t) => t.lang === l);
       if (l === activeLang.value) {
-        let content = l === activeLang.value ? (flushedContent ?? existing?.content) : (existing?.content);
-        if (postType === 'project') {
-          const liveValue = (field: string): string => {
-            const el = form?.querySelector(`[name="project-${field}-${l}"]`) as
-              | HTMLInputElement
-              | HTMLSelectElement
-              | null;
-            const live = typeof el?.value === 'string' ? el.value.trim() : '';
-            return live || ((fd?.get(`project-${field}-${l}`) as string) || '');
-          };
+        let content = flushedContent ?? existing?.content;
+        if (projectFields) {
           const meta: ProjectMeta = {
-            category: liveValue('category') || projectMeta.value.category,
-            status: liveValue('status') || projectMeta.value.status,
+            category: projectFields.category,
+            status: projectFields.status,
             description: flushedDescription,
-            link: liveValue('link') || projectMeta.value.link,
+            link: projectFields.link,
           };
-          if (l === activeLang.value) {
-            meta.description = flushedDescription;
-          }
           content = JSON.stringify(meta);
         }
         const titleField = fd?.get('post-title');
@@ -234,6 +242,15 @@ async function handleSaveClick(closeAfterSave = false) {
           content,
           published: existing?.published ?? false,
         };
+      }
+      if (projectFields && existing) {
+        const meta: ProjectMeta = {
+          category: projectFields.category,
+          status: projectFields.status,
+          description: parseProjectContent(existing.content).description,
+          link: projectFields.link,
+        };
+        return { ...existing, content: JSON.stringify(meta) };
       }
       return (
         existing || {
