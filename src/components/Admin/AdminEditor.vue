@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue';
-import { Check, ChevronDown, ChevronLeft } from 'lucide-vue-next';
+import { Check, ChevronDown, ChevronLeft, Globe } from 'lucide-vue-next';
 import EditorJsField from './EditorJsField.vue';
 import type { OutputData } from '@editorjs/editorjs';
 import { flushEditorContent } from '../../lib/editorjs-content.ts';
@@ -491,6 +491,67 @@ async function handleSaveClick(closeAfterSave = false) {
 
         <div class="flex-1 overflow-y-auto p-4 md:px-10 md:py-8 relative bg-neutral-950 custom-scrollbar">
           <div class="max-w-5xl mx-auto">
+            <section
+              v-if="draft.type === 'project'"
+              class="mb-6 md:mb-8 rounded-xl border border-neutral-700 bg-neutral-800/50 p-4 md:p-5"
+            >
+              <div class="flex flex-wrap items-center gap-2 mb-4 md:mb-5">
+                <h2 class="text-sm font-semibold text-white">
+                  {{ getTranslation('admin.editor.projectInfo') }}
+                </h2>
+                <span
+                  class="inline-flex items-center gap-1.5 rounded-full border border-orange-500/40 bg-orange-500/10 px-2.5 py-0.5 text-[11px] font-medium text-orange-400"
+                >
+                  <Globe class="w-3 h-3" />
+                  {{ getTranslation('admin.editor.appliesToAllLangs') }}
+                </span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                  <label class="block text-sm font-medium text-neutral-400 mb-2">
+                    {{ getTranslation('admin.editor.category') }}
+                  </label>
+                  <select
+                    :name="`project-category-${activeLang}`"
+                    v-model="projectMeta.category"
+                    class="bg-neutral-900 border border-neutral-700 text-sm rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-1 focus:ring-orange-500 w-full"
+                  >
+                    <option value="Desktop Game">{{ getTranslation('admin.editor.projectCategory.desktop') }}</option>
+                    <option value="Mobile Game">{{ getTranslation('admin.editor.projectCategory.mobileGame') }}</option>
+                    <option value="Mobile App">{{ getTranslation('admin.editor.projectCategory.mobileApp') }}</option>
+                    <option value="Web Application">{{ getTranslation('admin.editor.projectCategory.webApp') }}</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-neutral-400 mb-2">
+                    {{ getTranslation('admin.editor.status') }}
+                  </label>
+                  <select
+                    :name="`project-status-${activeLang}`"
+                    v-model="projectMeta.status"
+                    class="bg-neutral-900 border border-neutral-700 text-sm rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-1 focus:ring-orange-500 w-full"
+                  >
+                    <option value="Available Now">{{ getTranslation('admin.editor.projectStatus.now') }}</option>
+                    <option value="Coming Soon">{{ getTranslation('admin.editor.projectStatus.soon') }}</option>
+                    <option value="Publishing">{{ getTranslation('admin.editor.projectStatus.publishing') }}</option>
+                    <option value="In Development">{{ getTranslation('admin.editor.projectStatus.dev') }}</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-neutral-400 mb-2">
+                    {{ getTranslation('admin.editor.externalLink') }}
+                  </label>
+                  <input
+                    type="url"
+                    :name="`project-link-${activeLang}`"
+                    v-model="projectMeta.link"
+                    placeholder="https://store.steampowered.com/app/..."
+                    class="bg-neutral-900 border border-neutral-700 text-sm rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-1 focus:ring-orange-500 w-full"
+                  />
+                </div>
+              </div>
+            </section>
+
             <input
               type="text"
               name="post-title"
@@ -499,62 +560,18 @@ async function handleSaveClick(closeAfterSave = false) {
               class="w-full bg-transparent text-2xl md:text-4xl font-bold text-white border-none focus:outline-none mb-6 md:mb-8 placeholder-neutral-800"
             />
 
-            <div v-if="draft.type === 'project'" class="space-y-4 md:space-y-6">
-              <div>
-                <label class="block text-sm font-medium text-neutral-400 mb-2">
-                  {{ getTranslation('admin.editor.category') }}
-                </label>
-                <select
-                  :name="`project-category-${activeLang}`"
-                  v-model="projectMeta.category"
-                  class="bg-neutral-800 border border-neutral-700 text-sm rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-1 focus:ring-orange-500 w-full"
-                >
-                  <option value="Desktop Game">{{ getTranslation('admin.editor.projectCategory.desktop') }}</option>
-                  <option value="Mobile Game">{{ getTranslation('admin.editor.projectCategory.mobileGame') }}</option>
-                  <option value="Mobile App">{{ getTranslation('admin.editor.projectCategory.mobileApp') }}</option>
-                  <option value="Web Application">{{ getTranslation('admin.editor.projectCategory.webApp') }}</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-sm font-medium text-neutral-400 mb-2">
-                  {{ getTranslation('admin.editor.status') }}
-                </label>
-                <select
-                  :name="`project-status-${activeLang}`"
-                  v-model="projectMeta.status"
-                  class="bg-neutral-800 border border-neutral-700 text-sm rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-1 focus:ring-orange-500 w-full"
-                >
-                  <option value="Available Now">{{ getTranslation('admin.editor.projectStatus.now') }}</option>
-                  <option value="Coming Soon">{{ getTranslation('admin.editor.projectStatus.soon') }}</option>
-                  <option value="Publishing">{{ getTranslation('admin.editor.projectStatus.publishing') }}</option>
-                  <option value="In Development">{{ getTranslation('admin.editor.projectStatus.dev') }}</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-sm font-medium text-neutral-400 mb-2">
-                  {{ getTranslation('admin.editor.shortDescription') }}
-                </label>
-                <EditorJsField
-                  :root-id="`project-description-${activeLang}`"
-                  :lang-key="`project-description-${activeLang}`"
-                  :initial-content="descriptionInitial"
-                  :minimal="true"
-                  :on-content-change="(json) => { projectMeta.description = json; markDirty(); }"
-                  :register-save="(fn) => { descriptionSaveRefs[activeLang] = fn; }"
-                />
-              </div>
-              <div>
-                <label class="block text-sm font-medium text-neutral-400 mb-2">
-                  {{ getTranslation('admin.editor.externalLink') }}
-                </label>
-                <input
-                  type="url"
-                  :name="`project-link-${activeLang}`"
-                  v-model="projectMeta.link"
-                  placeholder="https://store.steampowered.com/app/..."
-                  class="bg-neutral-800 border border-neutral-700 text-sm rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-1 focus:ring-orange-500 w-full"
-                />
-              </div>
+            <div v-if="draft.type === 'project'">
+              <label class="block text-sm font-medium text-neutral-400 mb-2">
+                {{ getTranslation('admin.editor.shortDescription') }}
+              </label>
+              <EditorJsField
+                :root-id="`project-description-${activeLang}`"
+                :lang-key="`project-description-${activeLang}`"
+                :initial-content="descriptionInitial"
+                :minimal="true"
+                :on-content-change="(json) => { projectMeta.description = json; markDirty(); }"
+                :register-save="(fn) => { descriptionSaveRefs[activeLang] = fn; }"
+              />
             </div>
             <EditorJsField
               v-else

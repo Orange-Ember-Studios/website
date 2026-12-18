@@ -51,6 +51,8 @@
       "shortDescription": "Description Courte",
       "shortDescriptionPlaceholder": "Une brève description pour le projet...",
       "externalLink": "Lien Externe (Optionnel)",
+      "projectInfo": "Informations du Projet",
+      "appliesToAllLangs": "S'applique à toutes les langues",
       "projectStatus": {
         "now": "Disponible Maintenant",
         "soon": "Bientôt Disponible",
