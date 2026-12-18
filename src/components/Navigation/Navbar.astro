@@ -31,39 +31,39 @@ const { lang = "en" } = Astro.props;
       </span>
     </a>
 
-    <div class="hidden md:flex items-center gap-8">
+    <div class="hidden lg:flex items-center gap-6 xl:gap-8">
       <a
         href={`/${lang}/#portfolio`}
         data-i18n="nav.portfolio"
-        class="text-sm font-medium text-gray-300 hover:text-ember-400 transition-colors uppercase tracking-widest focus:outline-none focus-visible:ring-2 focus-visible:ring-ember-500 rounded"
+        class="text-sm font-medium text-gray-300 hover:text-ember-400 transition-colors uppercase tracking-widest whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-ember-500 rounded"
       >
         Portfolio
       </a>
       <a
         href={`/${lang}/#services`}
         data-i18n="nav.services"
-        class="text-sm font-medium text-gray-300 hover:text-ember-400 transition-colors uppercase tracking-widest focus:outline-none focus-visible:ring-2 focus-visible:ring-ember-500 rounded"
+        class="text-sm font-medium text-gray-300 hover:text-ember-400 transition-colors uppercase tracking-widest whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-ember-500 rounded"
       >
         Services
       </a>
       <a
         href={`/${lang}/#about`}
         data-i18n="nav.about"
-        class="text-sm font-medium text-gray-300 hover:text-ember-400 transition-colors uppercase tracking-widest focus:outline-none focus-visible:ring-2 focus-visible:ring-ember-500 rounded"
+        class="text-sm font-medium text-gray-300 hover:text-ember-400 transition-colors uppercase tracking-widest whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-ember-500 rounded"
       >
         About
       </a>
       <a
         href={`/${lang}/blog`}
         data-i18n="nav.blog"
-        class="text-sm font-medium text-gray-300 hover:text-ember-400 transition-colors uppercase tracking-widest focus:outline-none focus-visible:ring-2 focus-visible:ring-ember-500 rounded"
+        class="text-sm font-medium text-gray-300 hover:text-ember-400 transition-colors uppercase tracking-widest whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-ember-500 rounded"
       >
         Blog
       </a>
       <a
         href={`/${lang}/#contact`}
         data-i18n="nav.workWithUs"
-        class="px-6 py-2 border border-ember-500/30 rounded-full text-sm font-semibold text-white bg-void-500/20 hover:bg-ember-500 transition-all duration-300 hover:shadow-[0_0_15px_rgba(255,91,13,0.3)] focus:outline-none focus-visible:ring-2 focus-visible:ring-ember-500"
+        class="px-5 py-2 border border-ember-500/30 rounded-full text-sm font-semibold text-white bg-void-500/20 hover:bg-ember-600 transition-all duration-300 hover:shadow-[0_0_15px_rgba(255,91,13,0.3)] whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-ember-500"
       >
         Work with us
       </a>
@@ -71,7 +71,7 @@ const { lang = "en" } = Astro.props;
         href="https://buymeacoffee.com/seobryn"
         target="_blank"
         rel="noopener noreferrer"
-        class="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold text-amber-300 bg-amber-500/10 border border-amber-500/30 hover:bg-amber-500/20 hover:border-amber-500/50 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-ember-500"
+        class="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold text-amber-300 bg-amber-500/10 border border-amber-500/30 hover:bg-amber-500/20 hover:border-amber-500/50 transition-all duration-300 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-ember-500"
         title="Support us on Buy Me a Coffee"
       >
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
@@ -94,7 +94,7 @@ const { lang = "en" } = Astro.props;
       type="button"
       aria-controls="mobile-menu"
       aria-expanded="false"
-      class="md:hidden text-white hover:text-ember-400 transition-colors z-50 relative focus:outline-none focus-visible:ring-2 focus-visible:ring-ember-500 rounded"
+      class="lg:hidden text-white hover:text-ember-400 transition-colors z-50 relative focus:outline-none focus-visible:ring-2 focus-visible:ring-ember-500 rounded"
     >
       <span id="menu-icon" class="block">
         <Menu class="w-8 h-8 transition-transform duration-300" />
@@ -108,9 +108,11 @@ const { lang = "en" } = Astro.props;
 
 <div
   id="mobile-menu"
-  class="fixed inset-0 bg-ash-950/95 backdrop-blur-2xl z-50 flex flex-col items-center justify-center translate-x-full transition-transform duration-500 ease-in-out md:hidden text-center"
+  aria-hidden="true"
+  inert
+  class="fixed inset-0 bg-ash-950/95 backdrop-blur-2xl z-50 flex flex-col items-center overflow-y-auto overscroll-contain py-24 translate-x-full transition-transform duration-500 ease-in-out lg:hidden text-center"
 >
-  <div class="flex flex-col items-center gap-8">
+  <div class="flex flex-col items-center gap-8 m-auto">
     <a
       href={`/${lang}/#portfolio`}
       data-i18n="nav.portfolio"
@@ -142,7 +144,7 @@ const { lang = "en" } = Astro.props;
     <a
       href={`/${lang}/#contact`}
       data-i18n="nav.workWithUs"
-      class="mobile-link px-8 py-3 mt-4 border border-ember-500/30 rounded-full text-lg font-bold text-white bg-void-500/20 hover:bg-ember-500 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-ember-500"
+      class="mobile-link px-8 py-3 mt-4 border border-ember-500/30 rounded-full text-lg font-bold text-white bg-void-500/20 hover:bg-ember-600 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-ember-500"
     >
       Work with us
     </a>
@@ -171,55 +173,117 @@ const { lang = "en" } = Astro.props;
 </div>
 
 <script>
+  const navState = {
+    open: false,
+    inerted: [] as HTMLElement[],
+  };
+  const FOCUSABLE =
+    'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+  const menuEl = () => document.getElementById('mobile-menu') as HTMLElement | null;
+  const menuBtnEl = () => document.getElementById('mobile-menu-btn') as HTMLButtonElement | null;
+
+  const focusablesIn = (container: HTMLElement | null): HTMLElement[] => {
+    if (!container) return [];
+    return Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
+      (el) => el.offsetParent !== null || el === document.activeElement,
+    );
+  };
+
+  const setBackgroundInert = (inert: boolean) => {
+    if (!inert) {
+      navState.inerted.forEach((el) => {
+        el.inert = false;
+      });
+      navState.inerted.length = 0;
+      return;
+    }
+    const keep = [menuEl(), menuBtnEl()];
+    Array.from(document.body.children).forEach((child) => {
+      const el = child as HTMLElement;
+      if (['SCRIPT', 'STYLE', 'LINK', 'TEMPLATE'].includes(el.tagName)) return;
+      if (keep.some((node) => node && el.contains(node))) return;
+      if (!el.inert) {
+        el.inert = true;
+        navState.inerted.push(el);
+      }
+    });
+  };
+
+  const setMenuState = (open: boolean) => {
+    navState.open = open;
+    const menu = menuEl();
+    menuBtnEl()?.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menu?.classList.toggle('translate-x-full', !open);
+    menu?.classList.toggle('translate-x-0', open);
+    document.getElementById('menu-icon')?.classList.toggle('hidden', open);
+    document.getElementById('close-icon')?.classList.toggle('hidden', !open);
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (menu) {
+      menu.inert = !open;
+      menu.setAttribute('aria-hidden', open ? 'false' : 'true');
+    }
+    setBackgroundInert(open);
+    if (open) {
+      requestAnimationFrame(() => {
+        focusablesIn(menu)[0]?.focus();
+      });
+    }
+  };
+
+  const handleScroll = () => {
+    const nav = document.getElementById('main-nav');
+    if (window.scrollY > 50) {
+      nav?.classList.add('bg-ash-950/50', 'backdrop-blur-xl', 'py-4');
+      nav?.classList.remove('py-6');
+    } else {
+      nav?.classList.remove('bg-ash-950/50', 'backdrop-blur-xl', 'py-4');
+      nav?.classList.add('py-6');
+    }
+  };
+
+  if (document.documentElement.dataset.navbarWired !== 'true') {
+    document.documentElement.dataset.navbarWired = 'true';
+    document.addEventListener('keydown', (e) => {
+      if (!navState.open) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        setMenuState(false);
+        menuBtnEl()?.focus();
+        return;
+      }
+      if (e.key !== 'Tab') return;
+      const menu = menuEl();
+      const items = focusablesIn(menu);
+      if (items.length === 0) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      const active = document.activeElement as HTMLElement | null;
+      if (e.shiftKey && (active === first || !menu?.contains(active))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (active === last || !menu?.contains(active))) {
+        e.preventDefault();
+        first.focus();
+      }
+    });
+    window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => {
+      if (e.matches && navState.open) setMenuState(false);
+    });
+    window.addEventListener('scroll', handleScroll);
+  }
+
   function initNavbar() {
     const nav = document.getElementById('main-nav');
-    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    const menuIcon = document.getElementById('menu-icon');
-    const closeIcon = document.getElementById('close-icon');
-    const mobileLinks = document.querySelectorAll('.mobile-link');
-
-    let menuOpen = false;
-
-    const toggleMenu = () => {
-      menuOpen = !menuOpen;
-      mobileMenuBtn?.setAttribute('aria-expanded', menuOpen ? 'true' : 'false');
-
-      if (menuOpen) {
-        mobileMenu?.classList.remove('translate-x-full');
-        mobileMenu?.classList.add('translate-x-0');
-        menuIcon?.classList.add('hidden');
-        closeIcon?.classList.remove('hidden');
-        document.body.style.overflow = 'hidden';
-      } else {
-        mobileMenu?.classList.remove('translate-x-0');
-        mobileMenu?.classList.add('translate-x-full');
-        menuIcon?.classList.remove('hidden');
-        closeIcon?.classList.add('hidden');
-        document.body.style.overflow = '';
-      }
-    };
-
-    mobileMenuBtn?.addEventListener('click', toggleMenu);
-
-    mobileLinks.forEach(link => {
+    if (!nav) return;
+    menuBtnEl()?.addEventListener('click', () => setMenuState(!navState.open));
+    document.querySelectorAll('.mobile-link').forEach((link) => {
       link.addEventListener('click', () => {
-        if (menuOpen) toggleMenu();
+        if (navState.open) setMenuState(false);
       });
     });
-
-    const handleScroll = () => {
-      if (window.scrollY > 50) {
-        nav?.classList.add('bg-ash-950/50', 'backdrop-blur-xl', 'py-4');
-        nav?.classList.remove('py-6');
-      } else {
-        nav?.classList.remove('bg-ash-950/50', 'backdrop-blur-xl', 'py-4');
-        nav?.classList.add('py-6');
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll);
     handleScroll();
+    setMenuState(false);
   }
 
   document.addEventListener('astro:page-load', initNavbar);

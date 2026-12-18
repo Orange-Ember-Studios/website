@@ -45,7 +45,7 @@ function renderPostCard(post: BlogListPost, postLang: string, readStory: string)
     ? `<div class="aspect-16/10 overflow-hidden"><img src="${escHtml(resolveImageUrl(post.data.image))}" alt="${escHtml(post.data.title)}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" /></div>`
     : '';
 
-  return `<a href="${href}" class="group relative bg-white/5 border border-white/10 rounded-[2.5rem] overflow-hidden hover:border-orange-500/50 transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_50px_-12px_rgba(249,115,22,0.2)] block">${imageBlock}<div class="p-8"><div class="flex flex-wrap items-center gap-2 mb-4">${tagHtml}<span class="text-xs text-gray-500 ml-auto">${escHtml(dateStr)}</span></div><h2 class="text-2xl font-bold text-white mb-4 leading-snug group-hover:text-orange-400 transition-colors">${escHtml(post.data.title)}</h2><p class="text-gray-400 line-clamp-3 mb-6 text-sm leading-relaxed">${escHtml(post.data.description)}</p><div class="flex items-center text-white font-bold text-sm group-hover:translate-x-1 transition-transform"><span>${escHtml(readStory)}</span><svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></div></div></a>`;
+  return `<a href="${href}" class="group relative bg-white/5 border border-white/10 rounded-[2.5rem] overflow-hidden hover:border-orange-500/50 transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_50px_-12px_rgba(249,115,22,0.2)] block">${imageBlock}<div class="p-8"><div class="flex flex-wrap items-center gap-2 mb-4">${tagHtml}<span class="text-xs text-gray-400 ml-auto">${escHtml(dateStr)}</span></div><h2 class="text-2xl font-bold text-white mb-4 leading-snug group-hover:text-orange-400 transition-colors">${escHtml(post.data.title)}</h2><p class="text-gray-400 line-clamp-3 mb-6 text-sm leading-relaxed">${escHtml(post.data.description)}</p><div class="flex items-center text-white font-bold text-sm group-hover:translate-x-1 transition-transform"><span>${escHtml(readStory)}</span><svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></div></div></a>`;
 }
 
 function renderGrid(postsToRender: BlogListPost[]) {
@@ -53,7 +53,7 @@ function renderGrid(postsToRender: BlogListPost[]) {
   if (!root) return;
 
   if (postsToRender.length === 0) {
-    root.innerHTML = `<p class="text-center text-gray-500 col-span-full py-16 text-lg">${escHtml(getTranslation('blog.indexDescription', lang.value))}</p>`;
+    root.innerHTML = `<p class="text-center text-gray-400 col-span-full py-16 text-lg">${escHtml(getTranslation('blog.indexDescription', lang.value))}</p>`;
     return;
   }
 

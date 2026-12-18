@@ -1,18 +1,39 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navigation/Navbar.astro";
+import Footer from "../components/Navigation/Footer.astro";
+import { getTranslation, type SupportedLanguage } from "../i18n/i18n";
+
+const refererSegment = (() => {
+  const referer = Astro.request.headers.get("referer");
+  if (!referer) return undefined;
+  try {
+    return new URL(referer).pathname.split("/").filter(Boolean)[0];
+  } catch {
+    return undefined;
+  }
+})();
+const pathSegment = Astro.url.pathname.split("/").filter(Boolean)[0];
+const langSource = [pathSegment, refererSegment].find(
+  (segment) => segment === "es" || segment === "fr" || segment === "en",
+);
+const lang: SupportedLanguage = (langSource as SupportedLanguage) || "en";
 ---
 
-<Layout title="404 - Page Not Found | Orange Ember" noindex={true}>
-  <main class="min-h-screen bg-[#0b0f19] flex items-center justify-center px-6">
+<Layout title={`${getTranslation("error404.title", lang)} | Orange Ember Studios`} noindex={true}>
+  <Navbar lang={lang} />
+  <main class="min-h-screen bg-[#0b0f19] flex items-center justify-center px-6 pt-32 pb-24">
     <div class="text-center">
       <h1 class="text-8xl font-bold text-ember-500 mb-4">404</h1>
-      <p class="text-2xl text-white mb-8">Page not found</p>
+      <p class="text-2xl text-white mb-4">{getTranslation("error404.message", lang)}</p>
+      <p class="text-gray-400 max-w-md mx-auto mb-8">{getTranslation("error404.description", lang)}</p>
       <a
-        href="/en/"
-        class="inline-flex items-center gap-2 px-8 py-4 bg-linear-to-r from-ember-500 to-ember-700 hover:from-ember-400 hover:to-ember-500 text-white font-semibold rounded-full transition-all duration-300"
+        href={`/${lang}/`}
+        class="inline-flex items-center gap-2 px-8 py-4 bg-linear-to-r from-ember-600 to-ember-700 hover:from-ember-700 hover:to-ember-800 text-white font-semibold rounded-full transition-all duration-300"
       >
-        Go Home
+        {getTranslation("error404.backHome", lang)}
       </a>
     </div>
   </main>
+  <Footer />
 </Layout>

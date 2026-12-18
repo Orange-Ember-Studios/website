@@ -133,7 +133,7 @@ const websiteSchema = {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#18191f" />
-    <title data-i18n={titleKey}>{title}</title>
+    <title>{title}</title>
 
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={`${SITE_URLS.BASE}${hreflangCanonical}`} />
@@ -154,8 +154,6 @@ const websiteSchema = {
     <meta
       property="og:title"
       content={title}
-      data-i18n={titleKey}
-      data-i18n-attr="content"
     />
     <meta
       property="og:description"
@@ -175,8 +173,6 @@ const websiteSchema = {
     <meta
       property="twitter:title"
       content={title}
-      data-i18n={titleKey}
-      data-i18n-attr="content"
     />
     <meta
       property="twitter:description"

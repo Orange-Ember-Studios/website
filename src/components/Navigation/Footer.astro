@@ -1,9 +1,19 @@
 ---
 import { X } from "@lucide/astro";
 import { SOCIAL_URLS } from "../../constants/urls.ts";
-import { getTranslation, getCurrentLanguage } from "../../i18n/i18n.ts";
+import { getTranslation, getSupportedLanguages, type SupportedLanguage } from "../../i18n/i18n.ts";
 
-const lang = getCurrentLanguage();
+const urlSegments = Astro.url.pathname.split("/").filter(Boolean);
+const urlFirstSegment = urlSegments[0];
+const lang: SupportedLanguage =
+  urlFirstSegment === "es" || urlFirstSegment === "fr" || urlFirstSegment === "en"
+    ? (urlFirstSegment as SupportedLanguage)
+    : "en";
+const localizedSuffix =
+  urlFirstSegment === lang && urlSegments.length > 1
+    ? `/${urlSegments.slice(1).join("/")}`
+    : "/";
+const languages = getSupportedLanguages();
 ---
 
 <footer class="bg-[#0b0f19] border-t border-white/5 pt-20 pb-10 relative overflow-hidden">
@@ -119,16 +129,28 @@ const lang = getCurrentLanguage();
       </div>
     </div>
     <div class="pt-10 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
-      <p class="text-gray-500 text-sm">
+      <p class="text-gray-400 text-sm">
         &copy; {new Date().getFullYear()} Orange Ember Studios.{" "}
         <span data-i18n="footer.allRightsReserved">
           {getTranslation("footer.allRightsReserved", lang)}
         </span>
       </p>
+      <nav class="flex items-center gap-4" aria-label={getTranslation("footer.language", lang)}>
+        {languages.map((option) => (
+          <a
+            href={`/${option.code}${localizedSuffix}`}
+            hreflang={option.code}
+            class={`transition-colors text-sm ${option.code === lang ? "text-ember-400 font-semibold" : "text-gray-400 hover:text-ember-400"}`}
+            aria-current={option.code === lang ? "true" : undefined}
+          >
+            {option.code.toUpperCase()}
+          </a>
+        ))}
+      </nav>
       <div class="flex items-center gap-2">
         <span class="w-1.5 h-1.5 rounded-full bg-ember-500 animate-pulse" />
         <span
-          class="text-gray-500 text-sm tracking-wide uppercase"
+          class="text-gray-400 text-sm tracking-wide uppercase"
           data-i18n="footer.ignitingSince"
         >
           {getTranslation("footer.ignitingSince", lang)}

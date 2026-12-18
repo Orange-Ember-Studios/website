@@ -20,6 +20,89 @@ const menuOpen = ref(false);
 const scrolled = ref(false);
 const langPath = computed(() => '/' + lang.value + '/');
 const contactPath = computed(() => langPath.value + '#contact');
+const mobileMenu = ref<HTMLElement | null>(null);
+const menuButton = ref<HTMLButtonElement | null>(null);
+const inertedElements: HTMLElement[] = [];
+const FOCUSABLE =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+function focusablesIn(container: HTMLElement | null): HTMLElement[] {
+  if (!container) return [];
+  return Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
+    (el) => el.offsetParent !== null || el === document.activeElement,
+  );
+}
+
+function setBackgroundInert(inert: boolean) {
+  if (inert) {
+    const keep = [mobileMenu.value, menuButton.value];
+    Array.from(document.body.children).forEach((child) => {
+      const el = child as HTMLElement;
+      if (['SCRIPT', 'STYLE', 'LINK', 'TEMPLATE'].includes(el.tagName)) return;
+      if (keep.some((node) => node && el.contains(node))) return;
+      if (!el.inert) {
+        el.inert = true;
+        inertedElements.push(el);
+      }
+    });
+  } else {
+    inertedElements.forEach((el) => {
+      el.inert = false;
+    });
+    inertedElements.length = 0;
+  }
+}
+
+function setMenuState(open: boolean) {
+  menuOpen.value = open;
+  document.body.style.overflow = open ? 'hidden' : '';
+  if (mobileMenu.value) {
+    mobileMenu.value.inert = !open;
+    mobileMenu.value.setAttribute('aria-hidden', open ? 'false' : 'true');
+  }
+  setBackgroundInert(open);
+  if (open) {
+    requestAnimationFrame(() => {
+      focusablesIn(mobileMenu.value)[0]?.focus();
+    });
+  }
+}
+
+function closeMenuAndRestoreFocus() {
+  if (!menuOpen.value) return;
+  setMenuState(false);
+  menuButton.value?.focus();
+}
+
+function handleKeydown(e: KeyboardEvent) {
+  if (!menuOpen.value) return;
+  if (e.key === 'Escape') {
+    e.preventDefault();
+    closeMenuAndRestoreFocus();
+    return;
+  }
+  if (e.key !== 'Tab') return;
+  const items = focusablesIn(mobileMenu.value);
+  if (items.length === 0) return;
+  const first = items[0];
+  const last = items[items.length - 1];
+  const active = document.activeElement as HTMLElement | null;
+  if (e.shiftKey && (active === first || !mobileMenu.value?.contains(active))) {
+    e.preventDefault();
+    last.focus();
+  } else if (!e.shiftKey && (active === last || !mobileMenu.value?.contains(active))) {
+    e.preventDefault();
+    first.focus();
+  }
+}
+
+let desktopQuery: MediaQueryList | null = null;
+
+function syncMenuWithViewport() {
+  if (desktopQuery?.matches && menuOpen.value) {
+    setMenuState(false);
+  }
+}
 
 function handleScroll() {
   scrolled.value = window.scrollY > 50;
@@ -27,11 +110,19 @@ function handleScroll() {
 
 onMounted(() => {
   window.addEventListener('scroll', handleScroll);
+  desktopQuery = window.matchMedia('(min-width: 1024px)');
+  desktopQuery.addEventListener('change', syncMenuWithViewport);
+  document.addEventListener('keydown', handleKeydown);
+  setMenuState(false);
   handleScroll();
 });
 
 onUnmounted(() => {
   window.removeEventListener('scroll', handleScroll);
+  desktopQuery?.removeEventListener('change', syncMenuWithViewport);
+  document.removeEventListener('keydown', handleKeydown);
+  setBackgroundInert(false);
+  document.body.style.overflow = '';
 });
 
 function handleLinkClick(e: MouseEvent) {
@@ -59,25 +150,7 @@ function handleLinkClick(e: MouseEvent) {
 }
 
 function toggleMenu() {
-  menuOpen.value = !menuOpen.value;
-  const mobileMenu = document.getElementById('mobile-menu');
-  const menuIcon = document.getElementById('menu-icon');
-  const closeIcon = document.getElementById('close-icon');
-  const btn = document.getElementById('mobile-menu-btn');
-  btn?.setAttribute('aria-expanded', menuOpen.value ? 'true' : 'false');
-  if (menuOpen.value) {
-    mobileMenu?.classList.remove('translate-x-full');
-    mobileMenu?.classList.add('translate-x-0');
-    menuIcon?.classList.add('hidden');
-    closeIcon?.classList.remove('hidden');
-    document.body.style.overflow = 'hidden';
-  } else {
-    mobileMenu?.classList.remove('translate-x-0');
-    mobileMenu?.classList.add('translate-x-full');
-    menuIcon?.classList.remove('hidden');
-    closeIcon?.classList.add('hidden');
-    document.body.style.overflow = '';
-  }
+  setMenuState(!menuOpen.value);
 }
 
 const navLinks = [
@@ -111,20 +184,20 @@ const navLinks = [
         </span>
       </a>
 
-      <div class="hidden md:flex items-center gap-8">
+      <div class="hidden lg:flex items-center gap-6 xl:gap-8">
         <a
           v-for="link in navLinks"
           :key="link.key"
           :href="link.href"
           :data-i18n="link.i18n"
-          class="text-sm font-medium text-gray-300 hover:text-ember-400 transition-colors uppercase tracking-widest focus:outline-none focus-visible:ring-2 focus-visible:ring-ember-500 rounded"
+          class="text-sm font-medium text-gray-300 hover:text-ember-400 transition-colors uppercase tracking-widest whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-ember-500 rounded"
           @click="handleLinkClick"
         >
           {{ getTranslation(link.i18n, lang) }}
         </a>
         <a
           :href="contactPath"
-          class="px-6 py-2 border border-ember-500/30 rounded-full text-sm font-semibold text-white bg-void-500/20 hover:bg-ember-500 transition-all duration-300 hover:shadow-[0_0_15px_rgba(255,91,13,0.3)] focus:outline-none focus-visible:ring-2 focus-visible:ring-ember-500"
+          class="px-5 py-2 border border-ember-500/30 rounded-full text-sm font-semibold text-white bg-void-500/20 hover:bg-ember-600 transition-all duration-300 hover:shadow-[0_0_15px_rgba(255,91,13,0.3)] whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-ember-500"
           @click="handleLinkClick"
         >
           {{ getTranslation('nav.workWithUs', lang) }}
@@ -133,7 +206,7 @@ const navLinks = [
           href="https://buymeacoffee.com/seobryn"
           target="_blank"
           rel="noopener noreferrer"
-          class="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold text-amber-300 bg-amber-500/10 border border-amber-500/30 hover:bg-amber-500/20 hover:border-amber-500/50 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-ember-500"
+          class="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold text-amber-300 bg-amber-500/10 border border-amber-500/30 hover:bg-amber-500/20 hover:border-amber-500/50 transition-all duration-300 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-ember-500"
           title="Support us on Buy Me a Coffee"
         >
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
@@ -153,10 +226,11 @@ const navLinks = [
 
       <button
         id="mobile-menu-btn"
+        ref="menuButton"
         type="button"
         aria-controls="mobile-menu"
         :aria-expanded="menuOpen ? 'true' : 'false'"
-        class="md:hidden text-white hover:text-ember-400 transition-colors z-50 relative focus:outline-none focus-visible:ring-2 focus-visible:ring-ember-500 rounded"
+        class="lg:hidden text-white hover:text-ember-400 transition-colors z-50 relative focus:outline-none focus-visible:ring-2 focus-visible:ring-ember-500 rounded"
         @click="toggleMenu"
       >
         <span id="menu-icon" class="block">
@@ -171,9 +245,11 @@ const navLinks = [
 
   <div
     id="mobile-menu"
-    class="fixed inset-0 bg-ash-950/95 backdrop-blur-2xl z-50 flex flex-col items-center justify-center translate-x-full transition-transform duration-500 ease-in-out md:hidden text-center"
+    ref="mobileMenu"
+    inert
+    class="fixed inset-0 bg-ash-950/95 backdrop-blur-2xl z-50 flex flex-col items-center overflow-y-auto overscroll-contain py-24 translate-x-full transition-transform duration-500 ease-in-out lg:hidden text-center"
   >
-    <div class="flex flex-col items-center gap-8">
+    <div class="flex flex-col items-center gap-8 m-auto">
       <a
         v-for="link in navLinks"
         :key="link.key"
@@ -186,7 +262,7 @@ const navLinks = [
       </a>
       <a
         :href="contactPath"
-        class="mobile-link px-8 py-3 mt-4 border border-ember-500/30 rounded-full text-lg font-bold text-white bg-void-500/20 hover:bg-ember-500 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-ember-500"
+        class="mobile-link px-8 py-3 mt-4 border border-ember-500/30 rounded-full text-lg font-bold text-white bg-void-500/20 hover:bg-ember-600 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-ember-500"
         @click="handleLinkClick"
       >
         {{ getTranslation('nav.workWithUs', lang) }}

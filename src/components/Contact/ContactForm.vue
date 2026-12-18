@@ -460,7 +460,7 @@ function handleInput(field: 'name' | 'email' | 'subject' | 'message' | 'hp', val
       type="submit"
       :disabled="!showReadyCta"
       aria-busy="false"
-      class="w-full md:w-auto px-10 py-4 bg-linear-to-r from-ember-500 to-ember-700 hover:from-ember-400 hover:to-ember-500 text-white font-bold rounded-xl transition-all duration-400 transform hover:scale-[1.02] shadow-[0_0_20px_rgba(255,91,13,0.3)] hover:shadow-[0_0_35px_rgba(255,91,13,0.5)] mt-4 flex items-center justify-center gap-3 mx-auto disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 group"
+      class="w-full md:w-auto px-10 py-4 bg-linear-to-r from-ember-600 to-ember-700 hover:from-ember-700 hover:to-ember-800 text-white font-bold rounded-xl transition-all duration-400 transform hover:scale-[1.02] shadow-[0_0_20px_rgba(255,91,13,0.3)] hover:shadow-[0_0_35px_rgba(255,91,13,0.5)] mt-4 flex items-center justify-center gap-3 mx-auto disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 group"
     >
       <span id="contact-submit-ts-loading">
         <span class="inline-flex items-center justify-center" aria-hidden="true">

@@ -1,5 +1,6 @@
 import { defineMiddleware } from "astro:middleware";
 import type { SupportedLanguage } from "./i18n/i18n";
+import { resolveLocaleRedirect, SUPPORTED_LANGUAGES } from "./lib/locale-redirect";
 
 // Headers de seguridad para TODO lo que sirve el Worker. El archivo
 // public/_headers solo aplica a assets estáticos, no al HTML SSR.
@@ -38,8 +39,8 @@ export const onRequest = defineMiddleware(async (context, next) => {
     lang: SupportedLanguage;
   };
 
-  if (pathLang && !supported.includes(pathLang)) {
-    return context.redirect("/404");
+  if (pathLang && !SUPPORTED_LANGUAGES.includes(pathLang)) {
+    return context.redirect(resolveLocaleRedirect(pathname, pathLang) || "/404", 302);
   }
 
   const cookieLang: SupportedLanguage = context.cookies.get("x-language")
