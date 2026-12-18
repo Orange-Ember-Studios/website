@@ -58,6 +58,11 @@
           if (active() && state.open) setMenuState(false);
         }, opts);
       });
+      document.getElementById('mobile-menu-close')?.addEventListener('click', () => {
+        if (!active() || !state.open) return;
+        setMenuState(false);
+        btnEl()?.focus();
+      }, opts);
     };
     window.__oeMenuFallback = {
       isOpen: () => state.open,

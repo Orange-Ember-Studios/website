@@ -172,7 +172,7 @@ const navLinks = [
 <template>
   <nav
     id="main-nav"
-    class="fixed top-0 left-0 w-full z-50 transition-all duration-500 py-6"
+    class="fixed top-0 left-0 w-full z-[60] transition-all duration-500 py-6"
     :class="scrolled ? 'bg-ash-950/50 backdrop-blur-xl py-4' : 'py-6'"
   >
     <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
@@ -257,6 +257,15 @@ const navLinks = [
     inert
     class="fixed inset-0 bg-ash-950/95 backdrop-blur-2xl z-50 flex flex-col items-center overflow-y-auto overscroll-contain py-24 translate-x-full transition-transform duration-500 ease-in-out lg:hidden text-center"
   >
+    <button
+      id="mobile-menu-close"
+      type="button"
+      aria-label="Cerrar menú"
+      class="absolute top-24 right-6 z-10 flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white hover:text-ember-400 hover:border-ember-500/50 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ember-500"
+      @click="closeMenuAndRestoreFocus"
+    >
+      <X class="w-7 h-7" />
+    </button>
     <div class="flex flex-col items-center gap-8 m-auto">
       <a
         v-for="link in navLinks"
