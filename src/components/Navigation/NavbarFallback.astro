@@ -32,6 +32,8 @@
       menu?.classList.toggle('translate-x-0', open);
       document.getElementById('menu-icon')?.classList.toggle('hidden', open);
       document.getElementById('close-icon')?.classList.toggle('hidden', !open);
+      document.getElementById('mobile-menu-btn')?.classList.toggle('invisible', open);
+      document.getElementById('mobile-menu-btn')?.classList.toggle('pointer-events-none', open);
       document.body.style.overflow = open ? 'hidden' : '';
       if (menu) {
         menu.inert = !open;

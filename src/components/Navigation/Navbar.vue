@@ -64,6 +64,8 @@ function setMenuState(open: boolean) {
   }
   document.getElementById('menu-icon')?.classList.toggle('hidden', open);
   document.getElementById('close-icon')?.classList.toggle('hidden', !open);
+  menuButton.value?.classList.toggle('invisible', open);
+  menuButton.value?.classList.toggle('pointer-events-none', open);
   setBackgroundInert(open);
   if (open) {
     requestAnimationFrame(() => {
