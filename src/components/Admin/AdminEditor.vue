@@ -208,11 +208,19 @@ async function handleSaveClick(closeAfterSave = false) {
       if (l === activeLang.value) {
         let content = l === activeLang.value ? (flushedContent ?? existing?.content) : (existing?.content);
         if (postType === 'project') {
+          const liveValue = (field: string): string => {
+            const el = form?.querySelector(`[name="project-${field}-${l}"]`) as
+              | HTMLInputElement
+              | HTMLSelectElement
+              | null;
+            const live = typeof el?.value === 'string' ? el.value.trim() : '';
+            return live || ((fd?.get(`project-${field}-${l}`) as string) || '');
+          };
           const meta: ProjectMeta = {
-            category: (fd?.get(`project-category-${l}`) as string) || projectMeta.value.category,
-            status: (fd?.get(`project-status-${l}`) as string) || projectMeta.value.status,
+            category: liveValue('category') || projectMeta.value.category,
+            status: liveValue('status') || projectMeta.value.status,
             description: flushedDescription,
-            link: (fd?.get(`project-link-${l}`) as string) || projectMeta.value.link,
+            link: liveValue('link') || projectMeta.value.link,
           };
           if (l === activeLang.value) {
             meta.description = flushedDescription;
@@ -480,7 +488,7 @@ async function handleSaveClick(closeAfterSave = false) {
                   {{ getTranslation('admin.editor.category') }}
                 </label>
                 <select
-                  name="project-category-en"
+                  :name="`project-category-${activeLang}`"
                   v-model="projectMeta.category"
                   class="bg-neutral-800 border border-neutral-700 text-sm rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-1 focus:ring-orange-500 w-full"
                 >
@@ -495,7 +503,7 @@ async function handleSaveClick(closeAfterSave = false) {
                   {{ getTranslation('admin.editor.status') }}
                 </label>
                 <select
-                  name="project-status-en"
+                  :name="`project-status-${activeLang}`"
                   v-model="projectMeta.status"
                   class="bg-neutral-800 border border-neutral-700 text-sm rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-1 focus:ring-orange-500 w-full"
                 >
@@ -524,7 +532,7 @@ async function handleSaveClick(closeAfterSave = false) {
                 </label>
                 <input
                   type="url"
-                  name="project-link-en"
+                  :name="`project-link-${activeLang}`"
                   v-model="projectMeta.link"
                   placeholder="https://store.steampowered.com/app/..."
                   class="bg-neutral-800 border border-neutral-700 text-sm rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-1 focus:ring-orange-500 w-full"
