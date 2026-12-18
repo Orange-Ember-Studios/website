@@ -67,7 +67,8 @@ onMounted(async () => {
   let list: PortfolioProject[] | null = null;
   const cacheKey = portfolioCacheKey(initialLang.value);
 
-  list = readCache(initialLang.value);
+  const cached = readCache(initialLang.value);
+  list = cached ? cached.list : null;
 
   if (list === null) {
     try {

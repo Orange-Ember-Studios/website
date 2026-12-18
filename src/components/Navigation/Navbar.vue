@@ -57,9 +57,13 @@ function setMenuState(open: boolean) {
   menuOpen.value = open;
   document.body.style.overflow = open ? 'hidden' : '';
   if (mobileMenu.value) {
+    mobileMenu.value.classList.toggle('translate-x-full', !open);
+    mobileMenu.value.classList.toggle('translate-x-0', open);
     mobileMenu.value.inert = !open;
     mobileMenu.value.setAttribute('aria-hidden', open ? 'false' : 'true');
   }
+  document.getElementById('menu-icon')?.classList.toggle('hidden', open);
+  document.getElementById('close-icon')?.classList.toggle('hidden', !open);
   setBackgroundInert(open);
   if (open) {
     requestAnimationFrame(() => {
@@ -113,7 +117,11 @@ onMounted(() => {
   desktopQuery = window.matchMedia('(min-width: 1024px)');
   desktopQuery.addEventListener('change', syncMenuWithViewport);
   document.addEventListener('keydown', handleKeydown);
-  setMenuState(false);
+  const fallback = (window as any).__oeMenuFallback;
+  const wasOpen = fallback?.isOpen?.() ?? false;
+  if (menuButton.value) menuButton.value.dataset.vueReady = 'true';
+  fallback?.release?.();
+  setMenuState(wasOpen);
   handleScroll();
 });
 

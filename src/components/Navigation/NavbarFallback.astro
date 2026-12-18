@@ -1,0 +1,97 @@
+<script is:inline>
+  (() => {
+    const state = { open: false, inerted: [], controller: null };
+    const menuEl = () => document.getElementById('mobile-menu');
+    const btnEl = () => document.getElementById('mobile-menu-btn');
+    const active = () => {
+      const btn = btnEl();
+      return !!btn && btn.dataset.vueReady !== 'true';
+    };
+    const setBackgroundInert = (on) => {
+      if (!on) {
+        state.inerted.forEach((el) => {
+          el.inert = false;
+        });
+        state.inerted = [];
+        return;
+      }
+      const keep = [menuEl(), btnEl()];
+      Array.from(document.body.children).forEach((el) => {
+        if (['SCRIPT', 'STYLE', 'LINK', 'TEMPLATE'].includes(el.tagName)) return;
+        if (keep.some((n) => n && el.contains(n)) || el.inert) return;
+        el.inert = true;
+        state.inerted.push(el);
+      });
+    };
+    const setMenuState = (open) => {
+      if (!active()) return;
+      state.open = open;
+      const menu = menuEl();
+      btnEl()?.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menu?.classList.toggle('translate-x-full', !open);
+      menu?.classList.toggle('translate-x-0', open);
+      document.getElementById('menu-icon')?.classList.toggle('hidden', open);
+      document.getElementById('close-icon')?.classList.toggle('hidden', !open);
+      document.body.style.overflow = open ? 'hidden' : '';
+      if (menu) {
+        menu.inert = !open;
+        menu.setAttribute('aria-hidden', open ? 'false' : 'true');
+      }
+      setBackgroundInert(open);
+      if (open) {
+        requestAnimationFrame(() => {
+          menu?.querySelector('a[href], button:not([disabled])')?.focus();
+        });
+      }
+    };
+    const bind = () => {
+      const btn = btnEl();
+      if (!btn || !btn.closest('astro-island') || btn.dataset.fallbackBound === 'true') return;
+      btn.dataset.fallbackBound = 'true';
+      state.controller = new AbortController();
+      const opts = { signal: state.controller.signal };
+      btn.addEventListener('click', () => {
+        if (active()) setMenuState(!state.open);
+      }, opts);
+      document.querySelectorAll('.mobile-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          if (active() && state.open) setMenuState(false);
+        }, opts);
+      });
+    };
+    window.__oeMenuFallback = {
+      isOpen: () => state.open,
+      release: () => {
+        state.open = false;
+        setBackgroundInert(false);
+        document.body.style.overflow = '';
+      },
+      dispose: () => {
+        state.controller?.abort();
+        state.controller = null;
+      },
+    };
+    document.addEventListener('keydown', (e) => {
+      if (!state.open || e.key !== 'Escape') return;
+      if (active()) {
+        e.preventDefault();
+        setMenuState(false);
+      }
+      state.open = false;
+      btnEl()?.focus();
+    });
+    document.addEventListener('astro:before-swap', () => {
+      state.controller?.abort();
+      state.controller = null;
+      setBackgroundInert(false);
+      document.body.style.overflow = '';
+      state.open = false;
+    });
+    document.addEventListener('astro:page-load', bind);
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bind);
+    } else {
+      bind();
+    }
+  })();
+</script>

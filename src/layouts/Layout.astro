@@ -8,6 +8,7 @@ import {
   EXTERNAL_URLS,
 } from "../constants/urls";
 import { resolveImageUrl } from "../lib/images";
+import NavbarFallback from "../components/Navigation/NavbarFallback.astro";
 
 interface Props {
   title: string;
@@ -221,6 +222,7 @@ const websiteSchema = {
     <meta http-equiv="Permissions-Policy" content="xr-spatial-tracking=()" />
 
     <script src={API_URLS.TURNSTILE_SCRIPT} async defer></script>
+    <NavbarFallback />
     <ClientRouter />
   </head>
   <body
