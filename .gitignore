@@ -31,4 +31,5 @@ pnpm-debug.log*
 !.env.example
 
 db.sqlite
-local.dbspecs/
+local.db
+specs/
