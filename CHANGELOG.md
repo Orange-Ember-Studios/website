@@ -2,6 +2,28 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### 0.0.42 (2026-12-22)
+
+
+### Features
+
+* **portfolio:** '#' = tarjeta sin destino (no clicable) — no fabrica ficha /projects/<slug> inexistente (404) ([1ee959d](https://github.com/Orange-Ember-Studios/website/commit/1ee959ddcf5b595c7cf578d15daabad098e1f9dd))
+* **seo:** paquete social/SEO — og:image PNG 1200x630 brandizado (antes Shield.svg que las redes rechazan), og:title con meta.titleSuffix traducido (antes clave literal), og:locale por idioma + hreflang en/es/fr, canonical y og:url por página (antes siempre '/'), headers de seguridad en SSR del Worker (X-Frame-Options, Referrer-Policy; _headers solo cubria assets) ([98f8439](https://github.com/Orange-Ember-Studios/website/commit/98f8439dfc88d304a1cd3f91f1d4663e72f38fff))
+
+
+### Bug Fixes
+
+* **admin:** apply project status/category/link to all translations on save ([fed80a1](https://github.com/Orange-Ember-Studios/website/commit/fed80a1cd21253afb42110973da0523e0fea9d7b))
+* **admin:** persist project status/category/link — live DOM read + dynamic per-lang control names ([6426a3a](https://github.com/Orange-Ember-Studios/website/commit/6426a3a02e500f7108fada1ad2285aa1fea9b3a2))
+* **i18n:** selector de idiomas muerto — 3 causas: dropdown invisible (opacity-0 estática junto a opacity-100 en PremiumSelect.vue), script cliente llamaba setLanguage sin import (ReferenceError al click, rutas .astro) y Navbar montado sin lang en privacy/blog (SSR en 'en' en páginas /es) ([3b5c524](https://github.com/Orange-Ember-Studios/website/commit/3b5c5249519d3ee7d79be9ae9d6d0e004aa3df2d))
+* **portfolio:** TTL de 10 min en el cache de sessionStorage — antes la lista viva toda la sesion y el nav veia la lista vieja tras cambios del CMS; entradas sin ts expiran de una vez ([d6d5dc0](https://github.com/Orange-Ember-Studios/website/commit/d6d5dc0143d1001b3296bbf9ec2c30b85c854708))
+* **privacy:** paginas usaban claves i18n inexistentes (section1..4/contactContent) — ahora mapean a las reales (dataCollection/cookies/security/contact) y renderizan lastUpdated; mailto privacy@ ([88d1ccb](https://github.com/Orange-Ember-Studios/website/commit/88d1ccbad9ff1e4211b1917b78b22e23b2ce8ebd))
+* **site:** env runtime del worker en getDbClient + fallback sin 500 cuando Turso no responde; favicon.ico regenerado desde el escudo ([c3806b8](https://github.com/Orange-Ember-Studios/website/commit/c3806b8a9aaa3eee81f846a13b7bbfb9111091f4))
+* **ux:** 7 fixes P0 de auditoria dic 17 — blog es/fr SSR en Astro.params (antes vacio), header compacto <1024 con dropdown alineado, menu movil scroll+Escape+focus trap+inert+cleanup overflow al rotar, contraste AA en CTA/hero/footer/microcopy, footer por URL + selector idioma, titles sin data-i18n, 404 con shell+redirects /blog /privacy /de/ + locale-redirect testeable ([ca88c4b](https://github.com/Orange-Ember-Studios/website/commit/ca88c4b7dc8f28799a67f07328eff7ae2b897f68))
+* **ux:** ocultar burger del nav (incluida su X) mientras el menu movil esta abierto — una sola X visible, la del panel ([49cc60f](https://github.com/Orange-Ember-Studios/website/commit/49cc60f13b7ed4ddf09780b040e968acb9c27d1e))
+* **ux:** portfolio renderiza caché caliente (payload.list, no payload), menú móvil funcional pre-hidratación vía fallback inline con adopción por Vue (aria/inert/Escape/iconos/slide), +3 tests vitest ([16eaa08](https://github.com/Orange-Ember-Studios/website/commit/16eaa080c1268e4c0eb60e244c6628ab8a4c3b79))
+* **ux:** X de cierre dentro del panel del menu movil (el burger quedaba bajo el overlay) + nav z-60 sobre overlay, foco al burger al cerrar, en Vue, fallback inline y Navbar.astro ([220be70](https://github.com/Orange-Ember-Studios/website/commit/220be70f5c9bf54d61e8512a57abb9d5fbd8f371))
+
 ### [0.0.41](https://github.com/Orange-Ember-Studios/website/compare/v0.0.39...v0.0.41) (2026-11-01)
 
 
