@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.44](https://github.com/Orange-Ember-Studios/website/compare/v0.0.43...v0.0.44) (2026-12-22)
+
+
+### Bug Fixes
+
+* reparar lineas concatenadas en gitignore - local.db y specs/ ([1d6fbaf](https://github.com/Orange-Ember-Studios/website/commit/1d6fbaf0331efe045160154706c54479db0d538b))
+
 ### [0.0.43](https://github.com/Orange-Ember-Studios/website/compare/v0.0.42...v0.0.43) (2026-12-22)
 
 ### 0.0.42 (2026-12-22)
