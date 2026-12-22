@@ -13,7 +13,12 @@ const lang = Astro.params.lang || "en";
 const url = new URL(Astro.request.url);
 const sortOrder = url.searchParams.get("sort") || "desc";
 
-const allPosts = await getPublishedPostsByType('blog');
+let allPosts: Awaited<ReturnType<typeof getPublishedPostsByType>> = [];
+try {
+  allPosts = await getPublishedPostsByType('blog');
+} catch (error) {
+  console.error("[blog] DB no disponible, renderizando sin posts:", error);
+}
 
 const posts = allPosts.filter((p) => {
   if (lang === "en") return !p.id.startsWith("es/") && !p.id.startsWith("fr/");

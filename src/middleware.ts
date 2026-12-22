@@ -1,6 +1,7 @@
 import { defineMiddleware } from "astro:middleware";
 import type { SupportedLanguage } from "./i18n/i18n";
 import { resolveLocaleRedirect, SUPPORTED_LANGUAGES } from "./lib/locale-redirect";
+import { setRuntimeEnv } from "./lib/runtime-env";
 
 // Headers de seguridad para TODO lo que sirve el Worker. El archivo
 // public/_headers solo aplica a assets estáticos, no al HTML SSR.
@@ -11,6 +12,10 @@ const SECURITY_HEADERS: Record<string, string> = {
 };
 
 export const onRequest = defineMiddleware(async (context, next) => {
+  const runtime = (context.locals as { runtime?: { env?: Record<string, unknown> } })
+    .runtime;
+  setRuntimeEnv(runtime?.env);
+
   const supported: SupportedLanguage[] = ["en", "es", "fr"];
   const { pathname } = context.url;
 

@@ -1,12 +1,14 @@
 /**
  * Environment variables (Vite + optional Cloudflare worker bindings via callers).
  */
+import { getRuntimeVar } from "./runtime-env.ts";
+
 export class EnvManager {
   private static getVar(key: string, required: boolean = true): string | undefined {
-    let value: string | undefined;
+    let value: string | undefined = getRuntimeVar(key);
 
     try {
-      if (typeof import.meta !== "undefined" && import.meta.env) {
+      if (value === undefined && typeof import.meta !== "undefined" && import.meta.env) {
         value = (import.meta.env as Record<string, string | undefined>)[key];
       }
     } catch {

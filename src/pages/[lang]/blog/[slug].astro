@@ -8,7 +8,12 @@ if (!lang || !slug) {
   return new Response(null, { status: 404 });
 }
 
-const post = await getPublishedPostBySlug(slug, lang);
+let post: Awaited<ReturnType<typeof getPublishedPostBySlug>> = null;
+try {
+  post = await getPublishedPostBySlug(slug, lang);
+} catch (error) {
+  console.error("[blog] DB no disponible:", error);
+}
 
 if (!post) {
   return new Response(null, { status: 404, statusText: "Not found" });

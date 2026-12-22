@@ -1,5 +1,6 @@
 import { createClient, type Client } from "@libsql/client";
 import { EnvManager } from "./EnvManager.ts";
+import { getRuntimeVar } from "./runtime-env.ts";
 
 export type TursoCredentials = {
   TURSO_DATABASE_URL?: string;
@@ -11,8 +12,14 @@ function isFileUrl(url: string): boolean {
 }
 
 export function getDbClient(creds?: TursoCredentials): Client {
-  const url = creds?.TURSO_DATABASE_URL ?? EnvManager.TURSO_DATABASE_URL;
-  const authToken = creds?.TURSO_AUTH_TOKEN ?? EnvManager.TURSO_AUTH_TOKEN;
+  const url =
+    creds?.TURSO_DATABASE_URL ??
+    getRuntimeVar("TURSO_DATABASE_URL") ??
+    EnvManager.TURSO_DATABASE_URL;
+  const authToken =
+    creds?.TURSO_AUTH_TOKEN ??
+    getRuntimeVar("TURSO_AUTH_TOKEN") ??
+    EnvManager.TURSO_AUTH_TOKEN;
 
   if (!url) {
     throw new Error("Database credentials are not configured");

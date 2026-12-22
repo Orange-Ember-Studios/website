@@ -10,9 +10,15 @@ import Contact from "../../components/Contact/Contact.astro";
 import { getTranslation } from "../../i18n/i18n";
 import { getPublishedPostsByType } from "../../lib/posts.service";
 
-const { lang = "en" } = Astro.params;
+const lang = Astro.params.lang || "en";
 
-const posts = await getPublishedPostsByType('blog');
+let posts: Awaited<ReturnType<typeof getPublishedPostsByType>> = [];
+try {
+  posts = await getPublishedPostsByType('blog');
+} catch (error) {
+  console.error("[home] DB no disponible, renderizando sin posts:", error);
+}
+
 const recentPosts = posts
   .filter((p) => {
     if (lang === "en") return !p.id.startsWith("es/") && !p.id.startsWith("fr/");
